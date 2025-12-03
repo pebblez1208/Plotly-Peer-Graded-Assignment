@@ -1,0 +1,29 @@
+---
+title: "Plotly Peer Graded Assignment"
+author: "Pebblez"
+date: "`r Sys.Date()`"
+output: ioslides_presentation
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+	echo = FALSE,
+	message = FALSE,
+	warning = FALSE
+)
+```
+
+***
+
+```{r plot, echo=FALSE}
+library(plotly); library(dplyr)
+df=mtcars%>%mutate(trans = ifelse(am==0, "Automatic", "Manual"))
+
+fig<-plot_ly(df, x=~wt, y=~mpg, type="scatter", mode="markers",
+            color=~factor(trans), colors=c("aquamarine2","dodgerblue3"),
+            hoverinfo=text,text=rownames(mtcars))%>%
+    layout(title="Fuel Consumption by Engine Features 1973-1974", 
+           xaxis=list(title="weight(1000 lbs)"))
+fig
+```
+
